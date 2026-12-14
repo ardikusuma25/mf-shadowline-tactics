@@ -49,6 +49,19 @@ export function drawBoard(ctx, state, view) {
   }
   ctx.setLineDash([]);
 
+  // This round's shadow: solid indigo wash + moon mark.
+  for (const k of state.shadow) {
+    const [x, y] = k.split(',').map(Number);
+    const { px, py } = tilePx(x, y);
+    ctx.fillStyle = 'rgba(52,48,150,.50)';
+    ctx.fillRect(px, py, tile, tile);
+    ctx.fillStyle = 'rgba(230,230,255,.9)';
+    ctx.font = '13px Georgia, serif';
+    ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    ctx.fillText('☾', px + 4, py + 3);
+  }
+
+
   if (state.danger) {
     for (const k of dangerTiles(state)) {
       const [x, y] = k.split(',').map(Number);
@@ -79,19 +92,6 @@ export function drawBoard(ctx, state, view) {
     ctx.lineWidth = 2.5;
     ctx.strokeRect(px + 2, py + 2, tile - 4, tile - 4);
   }
-  // This round's shadow: solid indigo wash + moon mark.
-  for (const k of state.shadow) {
-    const [x, y] = k.split(',').map(Number);
-    const { px, py } = tilePx(x, y);
-    ctx.fillStyle = 'rgba(52,48,150,.50)';
-    ctx.fillRect(px, py, tile, tile);
-    ctx.fillStyle = 'rgba(230,230,255,.9)';
-    ctx.font = '13px Georgia, serif';
-    ctx.textAlign = 'left'; ctx.textBaseline = 'top';
-    ctx.fillText('☾', px + 4, py + 3);
-  }
-
-
   if (view.skillTiles) for (const t of view.skillTiles) {
     const { px, py } = tilePx(t.x, t.y);
     ctx.strokeStyle = '#b8860b';
@@ -208,7 +208,7 @@ function drawIntents(ctx, state) {
     const w = ctx.measureText(label).width + 16;
     const stackKey = intent.tx + ',' + intent.ty;
     const stack = badgeSeen[stackKey] = (badgeSeen[stackKey] || 0) + 1;
-    const bx = to.cx - w / 2 + (stack - 1) * 34, by = to.cy - 58 - (stack - 1) * 4;
+    const bx = to.cx - w / 2 + (stack - 1) * 58, by = to.cy - 58 - (stack - 1) * 28;
     ctx.fillStyle = '#c0272d';
     roundRect(ctx, bx, by, w, 26, 8); ctx.fill();
     ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; roundRect(ctx, bx, by, w, 26, 8); ctx.stroke();

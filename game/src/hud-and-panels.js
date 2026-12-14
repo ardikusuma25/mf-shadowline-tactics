@@ -8,6 +8,7 @@ import { SUN_DIRS, TERRAIN_INFO, terrainAt, key } from './shadow-and-terrain.js'
 import { turnOrder } from './turn-order.js';
 import { MAPS } from './maps-and-objectives.js';
 import { HERO_DEFS } from './heroes-and-foes.js';
+import { rangeBand } from './move-and-range.js';
 
 const INK = '#33302a', PAPER = '#fbf6e7', TEAL = '#0e7c74', CORAL = '#d94f3d', GOLD = '#c99612';
 
@@ -76,7 +77,7 @@ export function drawPanel(ctx, state, view) {
     text(ctx, unit.glyph, x + 40, y + 23, 26, '#fff', true, 'center');
     text(ctx, unit.name, x + 76, y + 10, 23, INK, true);
     text(ctx, 'HP ' + unit.hp + '/' + unit.maxHp + '   Move ' + unit.move +
-      '   Range ' + unit.range[0] + '–' + unit.range[1] + '   Atk ' + unit.atk, x + 76, y + 36, 16, INK, true);
+      '   Range ' + rangeBand(state.grid, unit)[0] + '–' + rangeBand(state.grid, unit)[1] + '   Atk ' + unit.atk, x + 76, y + 36, 16, INK, true);
     y += 58;
     const terr = terrainAt(state.grid, unit.x, unit.y);
     const inShadow = state.shadow.has(key(unit.x, unit.y));

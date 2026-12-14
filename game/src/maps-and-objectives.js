@@ -47,7 +47,7 @@ export const MAPS = [
       '....~~......'],
     heroes:[[0,2],[0,4],[0,6],[1,3],[1,5]],
     foes:[['shieldbearer',8,4],['raider',7,2],['raider',7,6],['slinger',10,2],['brute',9,5],['hexer',10,7]] },
-  { name:'4 · Two Tides of Spears', objective:'rout', par:8, wave2:[['raider',11,1],['runner',11,7],['hexer',11,4]],
+  { name:'4 · Two Waves of Spears', objective:'rout', par:8, wave2:[['raider',11,1],['runner',11,7],['hexer',11,4]],
     objectiveText:'Rout all foes — a second wave is coming',
     rows:[
       '..F.....F...',

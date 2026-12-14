@@ -40,7 +40,9 @@ export function drawUnits(ctx, state, view, now) {
     ctx.fillStyle = unit.flash > 0 ? '#ffffff' : grad;
     ctx.strokeStyle = hero ? '#08544e' : '#7e1d12';
     ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.arc(lx, ly, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    // Distinct silhouette per class/kind, glyph kept inside.
+    shapePath(ctx, unit.kind, lx, ly, unit.boss ? 30 : r);
+    ctx.fill(); ctx.stroke();
 
     // Class glyph + tiny weapon mark
     ctx.fillStyle = '#fff';
@@ -51,7 +53,7 @@ export function drawUnits(ctx, state, view, now) {
     // Done heroes dim with a check
     if (hero && unit.done) {
       ctx.fillStyle = 'rgba(246,240,221,.55)';
-      ctx.beginPath(); ctx.arc(lx, ly, r, 0, Math.PI * 2); ctx.fill();
+      shapePath(ctx, unit.kind, lx, ly, r); ctx.fill();
       ctx.fillStyle = '#0e7c74'; ctx.font = 'bold 20px Verdana, sans-serif';
       ctx.fillText('✓', lx + 16, ly - 16);
     }
@@ -98,3 +100,30 @@ export function drawUnits(ctx, state, view, now) {
   }
 }
 export { LAYOUT };
+
+/** Silhouette per class: shield hexagon, spear diamond, bow triangle,
+ *  flask circle, chevron, foe squares/stars — readable at a glance. */
+function shapePath(ctx, kind, x, y, r) {
+  const poly = (n, rot, rr = r) => {
+    ctx.beginPath();
+    for (let i = 0; i < n; i++) {
+      const a = rot + i * Math.PI * 2 / n;
+      const px = x + Math.cos(a) * rr, py = y + Math.sin(a) * rr;
+      i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+  };
+  switch (kind) {
+    case 'warden': case 'shieldbearer': poly(6, Math.PI / 6); break;      // shield
+    case 'lancer': case 'runner': poly(4, 0, r + 3); break;                 // spear diamond
+    case 'archer': case 'slinger': poly(3, -Math.PI / 2, r + 4); break;    // bow triangle
+    case 'skirmisher':                                                      // chevron
+      ctx.beginPath();
+      ctx.moveTo(x - r, y + r * .8); ctx.lineTo(x, y - r); ctx.lineTo(x + r, y + r * .8);
+      ctx.lineTo(x, y + r * .25); ctx.closePath(); break;
+    case 'brute': poly(4, Math.PI / 4, r + 2); break;                      // heavy square
+    case 'hexer': poly(5, -Math.PI / 2, r + 2); break;                     // hex pentagon
+    case 'tyrant': poly(8, Math.PI / 8, r); break;                         // sundial octagon
+    default: ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);           // flask / raider
+  }
+}
